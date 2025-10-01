@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SabiTech - IT Solutions Company</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <style>
+        /* CSS Variables and Base Styles */
+        :root {
+            --font-size: 14px;
+            --background: #ffffff;
+            --foreground: #0A2F5C;
+            --card: #ffffff;
+            --card-foreground: #0A2F5C;
+            --primary: #0A2F5C;
+            --primary-foreground: #ffffff;
+            --secondary: #f8fafc;
+            --secondary-foreground: #0A2F5C;
+            --muted: #f1f5f9;
+            --muted-foreground: #64748b;
+            --accent: #2ECC71;
+            --accent-foreground: #ffffff;
+            --destructive: #E60000;
+            --destructive-foreground: #ffffff;
+            --border: rgba(10, 47, 92, 0.1);
+            --input-background: #f8fafc;
+            --font-weight-medium: 500;
+            --font-weight-normal: 400;
+            --navy: #0A2F5C;
+            --emerald: #2ECC71;
+            --oracle-red: #E60000;
+            --radius: 0.625rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--foreground);
+            background-color: var(--background);
+            font-size: var(--font-size);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: var(--font-weight-medium);
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: var(--font-weight-medium);
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-medium);
+            line-height: 1.4;
+            color: var(--navy);
+        }
+
+        h4 {
+            font-size: 1.125rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--navy);
+        }
+
+        p {
+            color: var(--muted-foreground);
+            line-height: 1.6;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--emerald);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #27AE60;
+        }
+
+        .btn-outline {
+            border-color: var(--navy);
+            background-color: transparent;
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--navy);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        @media (min-width: 1024px) {
+            .header-content {
+                height: 5rem;
+            }
+        }
+        
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--navy);
+        }
+
+        .nav {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .nav {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--navy);
+            cursor: pointer;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .nav-button:hover {
+            color: var(--emerald);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .chevron {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 16rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 1001;
+        }
+
+        .nav-item.open .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--navy);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-radius: 0.25rem;
+            margin: 0.25rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--emerald);
+        }
+
+        .nav-link {
+            padding: 0.75rem 1rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--emerald);
+        }
+
+        .header-buttons {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            .header-buttons {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--navy);
+            padding: 0.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .mobile-nav {
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-nav {
+                display: none !important;
+            }
+        }
+
+        .mobile-nav-content {
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-section {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-title {
+            font-weight: var(--font-weight-medium);
+            color: var(--navy);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--emerald);
+        }
+
+        .mobile-nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem 0.5rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(46, 204, 113, 0.05) 100%);
+        }
+
+        .hero-content {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-text {
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .hero-features {
+            display: grid;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--emerald);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .image-container {
+            aspect-ratio: 4/3;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 47, 92, 0.05) 0%, rgba(46, 204, 113, 0.1) 100%);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stats-card {
+            position: absolute;
+            bottom: -1.5rem;
+            left: -1.5rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--emerald);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 2rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(248, 250, 252, 0.5);
+        }
+
+        .about-content {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .about-description {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--emerald);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-name {
+            color: var(--muted-foreground);
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-wrapper {
+            aspect-ratio: 4/3;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Products Section */
+        .products {
+            background: rgba(248, 250, 252, 0.3);
+        }
+
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .product-item {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .product-item {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-icon {
+            width: 3rem;
+            height: 3rem;
+            background: rgba(10, 47, 92, 0.1);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--navy);
+        }
+
+        .product-badge {
+            background: var(--emerald);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .product-badge.oracle {
+            background: var(--oracle-red);
+        }
+
+        .product-badge.navy {
+            background: var(--navy);
+        }
+
+        .features-grid {
+            display: grid;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (min-width: 640px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .feature::before {
+            content: '';
+            width: 0.375rem;
+            height: 0.375rem;
+            background: var(--emerald);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        /* Services Section */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .service-item {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .service-item {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .service-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(10, 47, 92, 0.1);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon svg {
+            width: 2rem;
+            height: 2rem;
+            color: var(--navy);
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .check-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--emerald);
+            margin-top: 0.125rem;
+            flex-shrink: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(248, 250, 252, 0.3);
+        }
+
+        .contact-content {
+            display: grid;
+            gap: 3rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-items {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(10, 47, 92, 0.1);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--navy);
+        }
+
+        .contact-form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: var(--font-weight-medium);
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--input-background);
+            color: var(--foreground);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--emerald);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .footer-company h3 {
+            color: var(--emerald);
+            margin-bottom: 1rem;
+        }
+
+        .footer-company p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-links {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--emerald);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal-links a:hover {
+            color: var(--emerald);
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            color: white;
+            z-index: 10000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification.success {
+            background: var(--emerald);
+        }
+
+        .notification.error {
+            background: var(--oracle-red);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        /* Responsive */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation utilities */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-logo{
+            object-fit: contain;
+            width: 100px;
+            margin-top:10px;
+            margin-left:-20px;
+        }
+
+        @media (min-width: 1024px) {
+            
+            .img-logo{
+                
+                width: 120px;
+                
+                
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="./logo-nobg.png" alt="sabitech-logo" class="img-logo">
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <div class="nav-item dropdown">
+                        <button class="nav-button">
+                            Company
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#about" class="dropdown-item">Company Information</a>
+                            <a href="#about" class="dropdown-item">About Us</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <button class="nav-button">
+                            Product
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#oracle-netsuite" class="dropdown-item">Oracle Netsuite</a>
+                            <a href="#time-attendance" class="dropdown-item">Time Attendance</a>
+                            <a href="#education-scoring" class="dropdown-item">Education Scoring</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <button class="nav-button">
+                            Services
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#erp-implementation" class="dropdown-item">ERP Implementation and support</a>
+                            <a href="#netsuite-addon" class="dropdown-item">Netsuite Add On Development</a>
+                            <a href="#seo-marketing" class="dropdown-item">SEO Marketing</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <button class="nav-button">
+                            System Development
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#web-development" class="dropdown-item">Web Development</a>
+                            <a href="#ui-ux-design" class="dropdown-item">UI/UX Design</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <button class="nav-button">
+                            Course
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#php-course" class="dropdown-item">PHP</a>
+                            <a href="#javascript-course" class="dropdown-item">Java Script</a>
+                            <a href="#coding-kids" class="dropdown-item">Coding for Kids</a>
+                            <a href="#design-3d-kids" class="dropdown-item">Design 3D for Kids</a>
+                        </div>
+                    </div>
+
+                    
+                </nav>
+
+                <div class="header-buttons">
+                    <!-- <button class="btn btn-outline">Get Quote</button> -->
+                    <!-- <button class="">Contact Us</button> -->
+                    <a href="#contact" class="btn btn-primary">Contact Us</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg class="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="close-icon hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="mobile-nav hidden" id="mobileNav">
+                <div class="mobile-nav-content">
+                    <div class="mobile-nav-section">
+                        <div class="mobile-nav-title">Company</div>
+                        <a href="#about" class="mobile-nav-link">Company Information</a>
+                        <a href="#about" class="mobile-nav-link">About Us</a>
+                    </div>
+                    <div class="mobile-nav-section">
+                        <div class="mobile-nav-title">Product</div>
+                        <a href="#oracle-netsuite" class="mobile-nav-link">Oracle Netsuite</a>
+                        <a href="#time-attendance" class="mobile-nav-link">Time Attendance</a>
+                        <a href="#education-scoring" class="mobile-nav-link">Education Scoring</a>
+                    </div>
+                    <div class="mobile-nav-section">
+                        <div class="mobile-nav-title">Services</div>
+                        <a href="#erp-implementation" class="mobile-nav-link">ERP Implementation and support</a>
+                        <a href="#netsuite-addon" class="mobile-nav-link">Netsuite Add On Development</a>
+                        <a href="#seo-marketing" class="mobile-nav-link">SEO Marketing</a>
+                    </div>
+                    <div class="mobile-nav-section">
+                        <div class="mobile-nav-title">System Development</div>
+                        <a href="#web-development" class="mobile-nav-link">Web Development</a>
+                        <a href="#ui-ux-design" class="mobile-nav-link">UI/UX Design</a>
+                    </div>
+                    <div class="mobile-nav-section">
+                        <div class="mobile-nav-title">Course</div>
+                        <a href="#php-course" class="mobile-nav-link">PHP</a>
+                        <a href="#javascript-course" class="mobile-nav-link">Java Script</a>
+                        <a href="#coding-kids" class="mobile-nav-link">Coding for Kids</a>
+                        <a href="#design-3d-kids" class="mobile-nav-link">Design 3D for Kids</a>
+                    </div>
+                    <a href="#contact" class="mobile-nav-title">Contact Us</a>
+                    <div class="mobile-nav-buttons">
+                        <button class="btn btn-outline">Get Quote</button>
+                        <button class="btn btn-primary">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">Innovative IT Solutions for Modern Business</h1>
+                        <p class="hero-description">
+                            We deliver cutting-edge technology solutions that transform your business operations, 
+                            enhance productivity, and drive sustainable growth in the digital age.
+                        </p>
+                        
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary btn-large">Get Started</button>
+                            <button class="btn btn-outline btn-large">View Our Work</button>
+                        </div>
+
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                </svg>
+                                <span>24/7 Technical Support</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span>Enterprise-Grade Security</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                </svg>
+                                <span>Scalable Solutions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-image">
+                        <div class="image-container">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Modern office with technology" class="hero-img">
+                        </div>
+                        
+                        <div class="stats-card">
+                            <div class="stat">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">99.9%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Leading the Digital Transformation</h2>
+                        <p class="about-description">
+                            For over 15 years, SabiTech has been at the forefront of digital innovation, 
+                            helping businesses across industries leverage technology to achieve their goals. 
+                            Our team of certified experts brings deep technical knowledge and industry experience 
+                            to every project.
+                        </p>
+                        <p class="about-secondary">
+                            We believe in building long-term partnerships with our clients, providing not just 
+                            solutions, but ongoing support and strategic guidance to ensure your technology 
+                            investments continue to deliver value as your business grows.
+                        </p>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">15+</div>
+                                <div class="stat-name">Years of Experience</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">500+</div>
+                                <div class="stat-name">Successful Projects</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">200+</div>
+                                <div class="stat-name">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">50+</div>
+                                <div class="stat-name">Team Members</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-image">
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Team collaboration in modern office" class="about-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Products</h2>
+                    <p>Powerful software solutions designed to streamline your business operations and drive efficiency across all departments.</p>
+                </div>
+
+                <div class="products-list">
+                    <!-- Oracle NetSuite -->
+                    <div id="oracle-netsuite" class="product-item fade-in">
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div class="product-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                    </svg>
+                                </div>
+                                <span class="product-badge oracle">Enterprise Solution</span>
+                            </div>
+                            
+                            <h3>Oracle NetSuite</h3>
+                            <p>Complete cloud-based ERP solution that helps businesses manage their financials, operations, and customer relationships in one unified platform.</p>
+
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="features-grid">
+                                    <div class="feature">Financial Management</div>
+                                    <div class="feature">CRM Integration</div>
+                                    <div class="feature">E-commerce</div>
+                                    <div class="feature">Inventory Management</div>
+                                    <div class="feature">Reporting & Analytics</div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary">Learn More</button>
+                                <button class="btn btn-outline">Request Demo</button>
+                            </div>
+                        </div>
+
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Oracle NetSuite" class="product-img">
+                        </div>
+                    </div>
+
+                    <!-- Time Attendance -->
+                    <div id="time-attendance" class="product-item fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Time Attendance System" class="product-img">
+                        </div>
+
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div class="product-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <span class="product-badge">HR Solution</span>
+                            </div>
+                            
+                            <h3>Time Attendance System</h3>
+                            <p>Advanced time tracking and attendance management system with biometric integration, automated payroll processing, and comprehensive reporting.</p>
+
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="features-grid">
+                                    <div class="feature">Biometric Integration</div>
+                                    <div class="feature">Automated Payroll</div>
+                                    <div class="feature">Real-time Monitoring</div>
+                                    <div class="feature">Mobile App</div>
+                                    <div class="feature">Leave Management</div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary">Learn More</button>
+                                <button class="btn btn-outline">Request Demo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Scoring -->
+                    <div id="education-scoring" class="product-item fade-in">
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div class="product-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                    </svg>
+                                </div>
+                                <span class="product-badge navy">Education Tech</span>
+                            </div>
+                            
+                            <h3>Education Scoring Platform</h3>
+                            <p>Comprehensive educational assessment and scoring system designed for institutions to manage exams, grade assignments, and track student performance.</p>
+
+                            <div class="features">
+                                <h4>Key Features:</h4>
+                                <div class="features-grid">
+                                    <div class="feature">Online Examinations</div>
+                                    <div class="feature">Automated Grading</div>
+                                    <div class="feature">Performance Analytics</div>
+                                    <div class="feature">Student Portal</div>
+                                    <div class="feature">Report Generation</div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary">Learn More</button>
+                                <button class="btn btn-outline">Request Demo</button>
+                            </div>
+                        </div>
+
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Education Scoring Platform" class="product-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Services</h2>
+                    <p>Professional services designed to maximize your business potential through technology implementation, customization, and digital marketing excellence.</p>
+                </div>
+
+                <div class="services-list">
+                    <!-- ERP Implementation -->
+                    <div id="erp-implementation" class="service-item fade-in">
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                            </div>
+                            
+                            <h3>ERP Implementation and Support</h3>
+                            <p>Complete ERP implementation services from planning to deployment, with ongoing support to ensure your system runs smoothly and efficiently.</p>
+
+                            <div class="benefits">
+                                <h4>What we deliver:</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Strategic planning and system design</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Data migration and integration</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>User training and change management</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>24/7 technical support</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary btn-large">Get Started</button>
+                                <button class="btn btn-outline btn-large">Learn More</button>
+                            </div>
+                        </div>
+
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="ERP Implementation" class="product-img">
+                        </div>
+                    </div>
+
+                    <!-- NetSuite Add-On Development -->
+                    <div id="netsuite-addon" class="service-item fade-in">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="NetSuite Development" class="product-img">
+                        </div>
+
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"></polygon>
+                                    <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                                    <polyline points="22,8.5 12,15.5 2,8.5"></polyline>
+                                </svg>
+                            </div>
+                            
+                            <h3>NetSuite Add-On Development</h3>
+                            <p>Custom NetSuite extensions and integrations tailored to your specific business needs, enhancing functionality and workflow efficiency.</p>
+
+                            <div class="benefits">
+                                <h4>What we deliver:</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Custom SuiteScript development</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Third-party system integrations</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Workflow automation</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Custom forms and fields</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary btn-large">Get Started</button>
+                                <button class="btn btn-outline btn-large">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEO Marketing -->
+                    <div id="seo-marketing" class="service-item fade-in">
+                        <div class="service-content">
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                                </svg>
+                            </div>
+                            
+                            <h3>SEO Marketing</h3>
+                            <p>Comprehensive digital marketing services focused on search engine optimization to increase your online visibility and drive organic traffic.</p>
+
+                            <div class="benefits">
+                                <h4>What we deliver:</h4>
+                                <div class="benefits-list">
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Technical SEO audits</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Keyword research and strategy</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Content optimization</span>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+                                        </svg>
+                                        <span>Link building campaigns</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="product-buttons">
+                                <button class="btn btn-primary btn-large">Get Started</button>
+                                <button class="btn btn-outline btn-large">Learn More</button>
+                            </div>
+                        </div>
+
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                 alt="SEO Marketing" class="product-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get in Touch</h2>
+                    <p>Ready to transform your business with innovative IT solutions? Contact us today for a free consultation.</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>hello@sabitech.com</p>
+                                    <p>support@sabitech.com</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                    <p>+1 (555) 987-6543</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Office</h4>
+                                    <p>123 Tech Avenue</p>
+                                    <p>San Francisco, CA 94105</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Hours</h4>
+                                    <p>Mon - Fri: 9AM - 6PM</p>
+                                    <p>24/7 Support Available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <h3>Send us a Message</h3>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@company.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company" name="company" placeholder="Your Company">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">Service Interest</label>
+                                <input type="text" id="service" name="service" placeholder="Cloud Solutions, SEO Marketing, etc.">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" placeholder="Tell us about your project requirements..." rows="4" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-company">
+                    <h3>SabiTech</h3>
+                    <p>Innovative IT solutions for modern business. We help companies leverage technology to achieve their goals and drive growth.</p>
+                    <div class="footer-contact">
+                        <p>📧 hello@sabitech.com</p>
+                        <p>📞 +1 (555) 123-4567</p>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    
+
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#erp-implementation">Cloud Solutions</a></li>
+                            <li><a href="#netsuite-addon">NetSuite Add-On Development</a></li>
+                            <li><a href="#seo-marketing">SEO Marketing</a></li>
+                            <li><a href="#web-development">Web Development</a></li>
+                            <li><a href="#ui-ux-design">UI/UX</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Products</h4>
+                        <ul>
+                            <li><a href="#oracle-netsuite">Oracle Netsuite</a></li>
+                            <li><a href="#time-attendance">Time Attendance</a></li>
+                            <li><a href="#education-scoring">Education Scoring</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#contact">Our Team</a></li>
+                            <li><a href="#contact">Careers</a></li>
+                            <li><a href="#contact">News & Updates</a></li>
+                            <li><a href="#contact">Case Studies</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2024 SabiTech. All rights reserved.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#contact">Privacy</a>
+                    <a href="#contact">Terms</a>
+                    <a href="#contact">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const menuIcon = mobileMenuBtn.querySelector('.menu-icon');
+        const closeIcon = mobileMenuBtn.querySelector('.close-icon');
+        const dropdownItems = document.querySelectorAll('.nav-item.dropdown');
+        const contactForm = document.getElementById('contactForm');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.contains('hidden');
+            
+            if (isOpen) {
+                mobileNav.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileNav.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-nav-title');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Desktop Dropdown Navigation
+        dropdownItems.forEach(item => {
+            const button = item.querySelector('.nav-button');
+            const menu = item.querySelector('.dropdown-menu');
+            let timeoutId;
+
+            // Show dropdown on hover
+            item.addEventListener('mouseenter', () => {
+                clearTimeout(timeoutId);
+                item.classList.add('open');
+            });
+
+            // Hide dropdown on mouse leave
+            item.addEventListener('mouseleave', () => {
+                timeoutId = setTimeout(() => {
+                    item.classList.remove('open');
+                }, 100);
+            });
+
+            // Toggle dropdown on click (for touch devices)
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isOpen = item.classList.contains('open');
+                
+                // Close all other dropdowns
+                dropdownItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('open');
+                    }
+                });
+                
+                // Toggle current dropdown
+                if (isOpen) {
+                    item.classList.remove('open');
+                } else {
+                    item.classList.add('open');
+                }
+            });
+
+            // Close dropdown when clicking on menu items
+            const menuItems = menu.querySelectorAll('.dropdown-item');
+            menuItems.forEach(menuItem => {
+                menuItem.addEventListener('click', () => {
+                    item.classList.remove('open');
+                });
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-item.dropdown')) {
+                dropdownItems.forEach(item => {
+                    item.classList.remove('open');
+                });
+            }
+        });
+
+        // Close dropdowns on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                dropdownItems.forEach(item => {
+                    item.classList.remove('open');
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Add/remove shadow based on scroll position
+            if (scrollTop > 10) {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Contact Form Handling
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData);
+                
+                // Basic validation
+                if (!data.firstName || !data.lastName || !data.email || !data.message) {
+                    showNotification('Please fill in all required fields.', 'error');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    showNotification('Please enter a valid email address.', 'error');
+                    return;
+                }
+                
+                // Simulate form submission
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                submitButton.textContent = 'Sending...';
+                submitButton.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    showNotification('Thank you! Your message has been sent successfully.', 'success');
+                    contactForm.reset();
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 2000);
+            });
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span>${message}</span>
+                    <button class="notification-close">&times;</button>
+                </div>
+            `;
+            
+            // Add to DOM
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Close functionality
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            });
+            
+            // Auto close after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        // Animation on scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.fade-in');
+            
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Handle button click animations
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Simple click effect
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
